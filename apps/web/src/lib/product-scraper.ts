@@ -45,13 +45,13 @@ export class ProductScraperService {
   private initializeServices() {
     try {
       this.amazonService = AmazonPaApiService.fromEnv()
-    } catch (error) {
+    } catch {
       console.warn('Amazon PA-API not configured - will use fallback mode')
     }
 
     try {
       this.aliexpressService = AliExpressApiService.fromEnv()
-    } catch (error) {
+    } catch {
       console.warn('AliExpress API not configured - will use fallback mode')
     }
   }
@@ -283,7 +283,7 @@ export class ProductScraperService {
   /**
    * Estimate package dimensions based on product info
    */
-  private estimateDimensions(product: AliExpressProduct): {
+  private estimateDimensions(_product: AliExpressProduct): {
     length: number
     width: number
     height: number

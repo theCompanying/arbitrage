@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useState, useEffect } from 'react'
@@ -33,7 +32,7 @@ interface Product {
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [_isLoading, setIsLoading] = useState(true)
   const [filter, setFilter] = useState<string>('all')
   const [sort, setSort] = useState<string>('margin')
   const [searchQuery, setSearchQuery] = useState<string>('')

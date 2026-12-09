@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useEffect, useState } from 'react'
-import { InventoryWithAlert, fetchLowStockInventory, getAlertColor } from '@/lib/inventory-planner'
+import { InventoryWithAlert, fetchLowStockInventory } from '@/lib/inventory-planner'
 
 export default function ReorderAlerts() {
   const [alerts, setAlerts] = useState<InventoryWithAlert[]>([])

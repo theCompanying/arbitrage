@@ -183,7 +183,7 @@ function getCategoryBullet(category: string): string | null {
  * Generate product description (200-400 words)
  */
 export function generateDescription(input: ListingInput): string {
-  const { productName, features, description: inputDesc, category } = input
+  const { productName, features, category } = input
   
   // Build description sections
   const sections: string[] = []
@@ -196,7 +196,7 @@ export function generateDescription(input: ListingInput): string {
   sections.push(`<h3>Why Choose Our ${productName}?</h3>`)
   sections.push('<ul>')
   
-  features.slice(0, 5).forEach(feature => {
+  features.slice(0, 5).forEach((feature) => {
     sections.push(`<li>${capitalizeFirst(feature)}</li>`)
   })
   
@@ -317,7 +317,6 @@ export function calculateRecommendedPrice(input: ListingInput): {
   // Competitive positioning
   if (competitorPrices && competitorPrices.length > 0) {
     const avgCompetitorPrice = competitorPrices.reduce((a, b) => a + b, 0) / competitorPrices.length
-    const minCompetitorPrice = Math.min(...competitorPrices)
     const maxCompetitorPrice = Math.max(...competitorPrices)
     
     // Position slightly below average for launch

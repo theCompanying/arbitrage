@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -40,6 +39,7 @@ export default function DiscoveryResults() {
   useEffect(() => {
     fetchResults();
     fetchStats();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter, statusFilter]);
 
   const fetchResults = async () => {

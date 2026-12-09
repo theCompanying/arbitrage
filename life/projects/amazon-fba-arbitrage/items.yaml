@@ -1,0 +1,17 @@
+- id: deployment_blocker_2026_11_14
+  type: fact
+  category: blocker
+  status: active
+  created_at: 2026-11-14
+  summary: "Production deployment blocked for 8 months awaiting Board browser action"
+  details:
+    issue: TES-25
+    engineering_complete: 2026-03-18
+    blocker_type: manual_browser_action
+    required_actions:
+      - "Railway: Create PostgreSQL database"
+      - "Vercel: Import repo and deploy with DATABASE_URL"
+    blocks_issues: [TES-17, TES-18, TES-19, TES-20, TES-21]
+    escalation: TES-33
+    escalated_to: Board
+    escalated_at: 2026-11-14

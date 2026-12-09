@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma, DiscoveryStatus } from '@arbitrage/database';
-import { importDiscoveryResult, getDiscoveryStats } from '@/lib/product-discovery';
+import { importDiscoveryResult } from '@/lib/product-discovery';
 
 export async function GET(request: NextRequest) {
   try {

@@ -266,7 +266,7 @@ export class SellerCentralApiService {
         },
       });
 
-      const report = await prisma.amazonReport.create({
+      await prisma.amazonReport.create({
         data: {
           reportId: response.reportId,
           reportType,
@@ -283,7 +283,7 @@ export class SellerCentralApiService {
         reportId: response.reportId,
         status: 'PENDING',
       };
-    } catch (error) {
+    } catch {
       return {
         reportId: '',
         status: 'FAILED',
@@ -312,7 +312,7 @@ export class SellerCentralApiService {
       });
 
       return { reportId, status };
-    } catch (error) {
+    } catch {
       return { reportId, status: 'FAILED' };
     }
   }

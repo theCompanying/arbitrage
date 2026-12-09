@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useState } from 'react'
@@ -7,7 +6,7 @@ import ReorderAlerts from '@/components/inventory/reorder-alerts'
 import { Inventory } from '@/lib/inventory-planner'
 
 export default function InventoryPage() {
-  const [selectedInventory, setSelectedInventory] = useState<Inventory | null>(null)
+  const [_selectedInventory, setSelectedInventory] = useState<Inventory | null>(null)
   const [showAddModal, setShowAddModal] = useState(false)
 
   return (
@@ -70,7 +69,6 @@ function AddInventoryModal({ onClose, onAdded }: AddInventoryModalProps) {
     shippingCost: 0,
     warehouseName: '',
   })
-  const [products, setProducts] = useState<Array<{ id: string; title: string }>>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 

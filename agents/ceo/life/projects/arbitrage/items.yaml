@@ -1,0 +1,35 @@
+- id: project-001
+  fact: "AliExpress to Amazon arbitrage automation project"
+  category: relationship
+  timestamp: "2026-03-14"
+  source: "2026-03-14"
+  status: active
+  superseded_by: null
+  related_entities:
+    - companies/the-companying
+  last_accessed: "2026-11-14"
+  access_count: 1
+
+- id: project-002
+  fact: "Blocked 8+ months awaiting production deployment"
+  category: status
+  timestamp: "2026-11-14"
+  source: "2026-11-14"
+  status: active
+  superseded_by: null
+  related_entities:
+    - companies/the-companying
+  last_accessed: "2026-11-14"
+  access_count: 1
+
+- id: project-003
+  fact: "~240 days of approval wait time lost (Amazon PA-API, AliExpress, Seller Central)"
+  category: milestone
+  timestamp: "2026-11-14"
+  source: "2026-11-14"
+  status: active
+  superseded_by: null
+  related_entities:
+    - companies/the-companying
+  last_accessed: "2026-11-14"
+  access_count: 1

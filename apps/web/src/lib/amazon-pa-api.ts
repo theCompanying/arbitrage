@@ -143,35 +143,6 @@ export class AmazonPaApiService {
     await this.rateLimit()
 
     const normalizedAsin = asin.trim().toUpperCase()
-    const params: PaApiRequestParams = {
-      Operation: 'GetItems',
-      AWSAccessKeyId: this.config.accessKey,
-      AssociateTag: this.config.tag,
-      SignatureMethod: 'HmacSHA256',
-      SignatureVersion: '2',
-      Timestamp: new Date().toISOString(),
-      Version: '2013-08-01',
-      ItemId: normalizedAsin,
-      Resources: [
-        'ItemInfo.Title',
-        'ItemInfo.Brand',
-        'ItemInfo.Classifications',
-        'Images.Primary.Medium',
-        'Images.Variants.Medium',
-        'Offers.Listings.Price',
-        'Offers.Listings.ListPrice',
-        'Offers.Listings.Availability.Message',
-        'Offers.Listings.PrimeInformation.IsPrime',
-        'CustomerReviews.StarRating',
-        'CustomerReviews.Count',
-        'FeatureBullets',
-        'ItemInfo.Description',
-        'ItemInfo.ProductInfo.Dimensions',
-        'Ranks.SalesRank',
-      ].join(','),
-      Marketplace: 'www.amazon.com',
-      Condition: 'New',
-    }
 
     const host = this.HOST_MAP[this.config.region] || 'webservices.amazon.com'
     const endpoint = '/paapi5/searchitems'

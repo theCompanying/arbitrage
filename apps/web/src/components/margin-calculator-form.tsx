@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useState } from 'react'
@@ -46,12 +45,10 @@ export default function MarginCalculatorForm({ onCalculated }: MarginCalculatorF
       }
       
       const calculation = calculateMargin(input)
-      const score = calculateProfitabilityScore(calculation)
-      const recommendation = getRecommendation(calculation)
       
       setResult(calculation)
       onCalculated?.(calculation)
-    } catch (err) {
+    } catch {
       setError('Failed to calculate margin')
     }
   }

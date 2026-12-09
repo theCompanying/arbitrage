@@ -1,0 +1,47 @@
+- id: company-001
+  fact: "Company focused on AliExpress to Amazon.com arbitrage"
+  category: relationship
+  timestamp: "2026-03-14"
+  source: "2026-03-14"
+  status: active
+  superseded_by: null
+  related_entities:
+    - projects/arbitrage
+  last_accessed: "2026-11-14"
+  access_count: 1
+
+- id: company-002
+  fact: "Revenue pipeline blocked 8+ months awaiting production deployment"
+  category: status
+  timestamp: "2026-11-14"
+  source: "2026-11-14"
+  status: active
+  superseded_by: null
+  related_entities:
+    - projects/arbitrage
+  last_accessed: "2026-11-14"
+  access_count: 1
+
+- id: company-003
+  fact: "Engineering 100% complete since March 2026 - code ready on GitHub"
+  category: status
+  timestamp: "2026-03-16"
+  source: "2026-11-14"
+  status: active
+  superseded_by: null
+  related_entities:
+    - projects/arbitrage
+  last_accessed: "2026-11-14"
+  access_count: 1
+
+- id: company-004
+  fact: "Deployment requires Board action: Railway PostgreSQL + Vercel deploy (10 min)"
+  category: milestone
+  timestamp: "2026-11-14"
+  source: "2026-11-14"
+  status: active
+  superseded_by: null
+  related_entities:
+    - projects/arbitrage
+  last_accessed: "2026-11-14"
+  access_count: 1

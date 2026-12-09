@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-function calculateReorderPoint(inv: { sellableQuantity: number }): number {
+function calculateReorderPoint(_inv: { sellableQuantity: number }): number {
   const avgDailySales = 5
   const leadTimeDays = 14
   const safetyStock = 10
