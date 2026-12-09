@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { AliExpressApiService, type AliExpressApiConfig, type SearchParams } from '../aliexpress-api';
 
 const mockConfig: AliExpressApiConfig = {

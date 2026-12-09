@@ -1,5 +1,3 @@
-import { MarginCalculationInput, calculateMargin, getRecommendation } from './margin-calculator'
-
 export interface ListingInput {
   productName: string
   features: string[]

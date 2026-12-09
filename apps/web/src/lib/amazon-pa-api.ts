@@ -1,4 +1,4 @@
-import { createHash, createHmac } from 'crypto'
+import { createHmac } from 'crypto'
 
 export interface AmazonPaApiConfig {
   accessKey: string
@@ -176,7 +176,6 @@ export class AmazonPaApiService {
     const host = this.HOST_MAP[this.config.region] || 'webservices.amazon.com'
     const endpoint = '/paapi5/searchitems'
 
-    const signature = this.generateSignature(params, host)
     const requestBody = JSON.stringify({
       Keywords: normalizedAsin,
       SearchIndex: 'All',

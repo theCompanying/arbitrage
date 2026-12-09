@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@arbitrage/database';
+import { prisma, Marketplace } from '@arbitrage/database';
 
 export async function POST(request: NextRequest) {
   try {
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     const account = await prisma.sellerCentralAccount.create({
       data: {
         accountName,
-        marketplace: marketplace as any,
+        marketplace: marketplace as Marketplace,
         lwaClientId,
         lwaClientSecret,
         lwaRefreshToken,

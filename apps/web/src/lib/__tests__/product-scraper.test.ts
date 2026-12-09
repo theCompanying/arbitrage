@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ProductScraperService, type ImportResult, type ProductAnalysis } from '../product-scraper';
 
 describe('ProductScraperService', () => {
