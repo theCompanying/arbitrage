@@ -7,6 +7,7 @@ const navItems = [
   { href: '/', label: 'Dashboard' },
   { href: '/discovery', label: 'Discovery' },
   { href: '/seller-central', label: 'Seller Central' },
+  { href: '/ppc', label: 'PPC Manager' },
 ];
 
 export default function Navigation() {

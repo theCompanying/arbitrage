@@ -363,3 +363,130 @@ enum DiscoveryStatus {
   REJECTED
   DUPLICATE
 }
+
+/// PPC Campaign types
+enum CampaignType {
+  AUTO
+  MANUAL_KEYWORD
+  MANUAL_PRODUCT
+  PORTFOLIO
+}
+
+/// PPC Campaign status
+enum CampaignStatus {
+  ENABLED
+  PAUSED
+  ARCHIVED
+}
+
+/// Amazon PPC Campaigns
+model PpcCampaign {
+  id              String   @id @default(cuid())
+  name            String
+  campaignType    CampaignType
+  status          CampaignStatus @default(PAUSED)
+  
+  // Amazon campaign ID (from SP-API)
+  amazonCampaignId String? @unique
+  
+  // Targeting
+  targetingType   String?  // AUTO, MANUAL
+  
+  // Budget
+  dailyBudget     Decimal  @db.Decimal(10, 2)
+  currency        String   @default("USD")
+  
+  // Bidding
+  bidStrategy     String?  // DYNAMIC_DOWN, DYNAMIC_UP, FIXED
+  defaultBid      Decimal? @db.Decimal(10, 4)
+  
+  // Performance tracking
+  impressions     Int      @default(0)
+  clicks          Int      @default(0)
+  spend           Decimal  @db.Decimal(10, 2) @default(0)
+  sales           Decimal  @db.Decimal(10, 2) @default(0)
+  acos            Decimal? @db.Decimal(5, 2) // Advertising Cost of Sales
+  roas            Decimal? @db.Decimal(5, 2) // Return on Ad Spend
+  ctr             Decimal? @db.Decimal(5, 4) // Click-through rate
+  cvr             Decimal? @db.Decimal(5, 4) // Conversion rate
+  
+  // Dates
+  startDate       DateTime?
+  endDate         DateTime?
+  lastSyncedAt    DateTime?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  keywords        PpcKeyword[]
+  performanceLogs PpcPerformanceLog[]
+  
+  @@index([status])
+  @@index([campaignType])
+}
+
+/// PPC Keywords within campaigns
+model PpcKeyword {
+  id              String   @id @default(cuid())
+  campaignId      String
+  campaign        PpcCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  
+  // Amazon keyword ID
+  amazonKeywordId String? @unique
+  
+  // Keyword data
+  keywordText     String
+  matchType       String   // EXACT, PHRASE, BROAD
+  
+  // Bidding
+  bid             Decimal  @db.Decimal(10, 4)
+  
+  // Status
+  status          CampaignStatus @default(PAUSED)
+  
+  // Performance
+  impressions     Int      @default(0)
+  clicks          Int      @default(0)
+  spend           Decimal  @db.Decimal(10, 2) @default(0)
+  sales           Decimal  @db.Decimal(10, 2) @default(0)
+  acos            Decimal? @db.Decimal(5, 2)
+  roas            Decimal? @db.Decimal(5, 2)
+  ctr             Decimal? @db.Decimal(5, 4)
+  cvr             Decimal? @db.Decimal(5, 4)
+  
+  // Optimization
+  isNegative      Boolean  @default(false)
+  recommendation  String?  // AI recommendation for bid adjustment
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([campaignId])
+  @@index([matchType])
+  @@index([status])
+}
+
+/// Daily performance logs for campaigns
+model PpcPerformanceLog {
+  id              String   @id @default(cuid())
+  campaignId      String
+  campaign        PpcCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  
+  // Date
+  date            DateTime @db.Date
+  
+  // Metrics
+  impressions     Int      @default(0)
+  clicks          Int      @default(0)
+  spend           Decimal  @db.Decimal(10, 2) @default(0)
+  sales           Decimal  @db.Decimal(10, 2) @default(0)
+  acos            Decimal? @db.Decimal(5, 2)
+  roas            Decimal? @db.Decimal(5, 2)
+  ctr             Decimal? @db.Decimal(5, 4)
+  cvr             Decimal? @db.Decimal(5, 4)
+  
+  createdAt       DateTime @default(now())
+  
+  @@unique([campaignId, date])
+  @@index([date])
+}
