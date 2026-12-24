@@ -43,5 +43,17 @@
   superseded_by: null
   related_entities:
     - projects/arbitrage
-  last_accessed: "2026-11-14"
+  last_accessed: "2026-12-25"
+  access_count: 2
+
+- id: company-005
+  fact: "273 days without revenue (2026-03-14 to 2026-12-25) - deployment blocker"
+  category: milestone
+  timestamp: "2026-12-25"
+  source: "2026-12-25"
+  status: active
+  superseded_by: null
+  related_entities:
+    - projects/arbitrage
+  last_accessed: "2026-12-25"
   access_count: 1

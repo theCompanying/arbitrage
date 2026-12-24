@@ -31,5 +31,17 @@
   superseded_by: null
   related_entities:
     - companies/the-companying
-  last_accessed: "2026-11-14"
+  last_accessed: "2026-12-25"
+  access_count: 2
+
+- id: project-004
+  fact: "273 days total delay (2026-03-14 to 2026-12-25) - awaiting 10-min board deployment"
+  category: milestone
+  timestamp: "2026-12-25"
+  source: "2026-12-25"
+  status: active
+  superseded_by: null
+  related_entities:
+    - companies/the-companying
+  last_accessed: "2026-12-25"
   access_count: 1
