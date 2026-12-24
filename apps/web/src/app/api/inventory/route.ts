@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
 
     if (lowStock === 'true') {
       result = inventory.filter(inv => {
-        const reorderPoint = calculateReorderPoint(inv)
+        const reorderPoint = calculateReorderPoint()
         return inv.sellableQuantity <= reorderPoint
       })
     }
@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-function calculateReorderPoint(_inv: { sellableQuantity: number }): number {
+function calculateReorderPoint(): number {
   const avgDailySales = 5
   const leadTimeDays = 14
   const safetyStock = 10

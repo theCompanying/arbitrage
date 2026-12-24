@@ -20,8 +20,8 @@ export async function GET(request: NextRequest) {
     );
 
     return NextResponse.json({ recommendations });
-  } catch (error) {
-    console.error('Failed to get recommendations:', error);
+  } catch {
+    console.error('Failed to get recommendations');
     return NextResponse.json(
       { error: 'Failed to get recommendations' },
       { status: 500 }
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json({ keyword: updated });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to apply recommendation' },
       { status: 500 }

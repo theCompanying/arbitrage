@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
     const suggestions = await PpcOptimizerService.getKeywordSuggestions(productId);
 
     return NextResponse.json({ suggestions });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to get keyword suggestions' },
       { status: 500 }

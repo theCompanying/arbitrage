@@ -145,7 +145,7 @@ export class ProductScraperService {
     const amazonPrice = amazon.price?.amount ? amazon.price.amount / 100 : 0 // PA-API returns cents
     
     // Estimate dimensions (small standard tier by default)
-    const estimatedDimensions = this.estimateDimensions(aliexpress)
+    const estimatedDimensions = this.estimateDimensions()
     
     // Calculate margin
     const marginInput = {
@@ -283,7 +283,7 @@ export class ProductScraperService {
   /**
    * Estimate package dimensions based on product info
    */
-  private estimateDimensions(_product: AliExpressProduct): {
+  private estimateDimensions(): {
     length: number
     width: number
     height: number

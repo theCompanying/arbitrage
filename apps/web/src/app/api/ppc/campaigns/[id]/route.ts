@@ -18,7 +18,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     }
 
     return NextResponse.json({ campaign });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch campaign' },
       { status: 500 }
@@ -41,7 +41,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     });
 
     return NextResponse.json({ campaign });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to update campaign' },
       { status: 500 }
@@ -54,7 +54,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     const { id } = await params;
     await PpcOptimizerService.deleteCampaign(id);
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to delete campaign' },
       { status: 500 }

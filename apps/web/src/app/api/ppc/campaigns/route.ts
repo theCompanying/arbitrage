@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const campaigns = await PpcOptimizerService.getAllCampaigns(true);
     return NextResponse.json({ campaigns });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch campaigns' },
       { status: 500 }

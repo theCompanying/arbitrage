@@ -3,10 +3,8 @@
 import { useState } from 'react'
 import InventoryDashboard from '@/components/inventory/inventory-dashboard'
 import ReorderAlerts from '@/components/inventory/reorder-alerts'
-import { Inventory } from '@/lib/inventory-planner'
 
 export default function InventoryPage() {
-  const [_selectedInventory, setSelectedInventory] = useState<Inventory | null>(null)
   const [showAddModal, setShowAddModal] = useState(false)
 
   return (

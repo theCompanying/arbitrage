@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import MarginCalculatorForm from '@/components/margin-calculator-form'
 import ProductTable from '@/components/product-research/product-table'
 import ProductDetailModal from '@/components/product-research/product-detail-modal'
@@ -32,7 +32,6 @@ interface Product {
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([])
-  const [_isLoading, setIsLoading] = useState(true)
   const [filter, setFilter] = useState<string>('all')
   const [sort, setSort] = useState<string>('margin')
   const [searchQuery, setSearchQuery] = useState<string>('')
@@ -40,13 +39,8 @@ export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  useEffect(() => {
-    loadProducts()
-  }, [])
-
-  const loadProducts = async () => {
+  async function loadProducts() {
     try {
-      setIsLoading(true)
       const response = await fetch('/api/products')
       const data = await response.json()
       if (data.success) {
@@ -54,8 +48,6 @@ export default function Home() {
       }
     } catch (error) {
       console.error('Failed to load products:', error)
-    } finally {
-      setIsLoading(false)
     }
   }
 

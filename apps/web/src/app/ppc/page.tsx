@@ -36,7 +36,7 @@ export default function PpcPage() {
       } else {
         setError(data.error || 'Failed to fetch campaigns');
       }
-    } catch (err) {
+    } catch {
       setError('Failed to fetch campaigns');
     } finally {
       setLoading(false);
@@ -62,8 +62,8 @@ export default function PpcPage() {
           ),
         );
       }
-    } catch (err) {
-      console.error('Failed to toggle campaign:', err);
+    } catch {
+      console.error('Failed to toggle campaign');
     }
   };
 

@@ -24,7 +24,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     });
 
     return NextResponse.json({ keyword });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to update keyword' },
       { status: 500 }
@@ -37,7 +37,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     const { id } = await params;
     await PpcOptimizerService.deleteKeyword(id);
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to delete keyword' },
       { status: 500 }

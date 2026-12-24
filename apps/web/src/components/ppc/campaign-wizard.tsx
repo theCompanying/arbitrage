@@ -206,7 +206,13 @@ export function CampaignWizard({ onSuccess, onCancel }: CampaignWizardProps) {
             />
           </div>
 
-          <div className="flex justify-end pt-4">
+          <div className="flex justify-between pt-4">
+            <button
+              onClick={onCancel}
+              className="px-4 py-2 text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50"
+            >
+              Cancel
+            </button>
             <button
               onClick={() => validateStep1() && setStep(2)}
               className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
@@ -271,10 +277,10 @@ export function CampaignWizard({ onSuccess, onCancel }: CampaignWizardProps) {
 
           <div className="flex justify-between pt-4">
             <button
-              onClick={() => setStep(1)}
+              onClick={onCancel}
               className="px-4 py-2 text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50"
             >
-              Back
+              Cancel
             </button>
             <button
               onClick={() => setStep(3)}
@@ -324,10 +330,10 @@ export function CampaignWizard({ onSuccess, onCancel }: CampaignWizardProps) {
 
           <div className="flex justify-between pt-4">
             <button
-              onClick={() => setStep(1)}
+              onClick={onCancel}
               className="px-4 py-2 text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50"
             >
-              Back
+              Cancel
             </button>
             <button
               onClick={handleSubmit}
@@ -371,10 +377,10 @@ export function CampaignWizard({ onSuccess, onCancel }: CampaignWizardProps) {
 
           <div className="flex justify-between pt-4">
             <button
-              onClick={() => setStep(1)}
+              onClick={onCancel}
               className="px-4 py-2 text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50"
             >
-              Back
+              Cancel
             </button>
             <button
               onClick={handleSubmit}
