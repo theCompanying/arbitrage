@@ -51,7 +51,7 @@ export class PpcOptimizerService {
     const acos = sales > 0 ? (spend / sales) * 100 : null;
     const roas = spend > 0 ? sales / spend : null;
     const ctr = impressions > 0 ? (clicks / impressions) * 100 : null;
-    const cvr = clicks > 0 ? (clicks / clicks) * 100 : null;
+    const cvr = clicks > 0 ? (sales / clicks) * 100 : null;
 
     return { acos, roas, ctr, cvr };
   }
